@@ -9,6 +9,18 @@ dev-sync ~/Code > manifest.json
 dev-sync ~/Code remote-manifest.json
 ```
 
+## Preview a manifest
+
+```bash
+dev-sync ~/Code remote-manifest.json --dry-run
+```
+
+This prints the plan grouped by operation, with target paths and the expected
+remote size in bytes and SHA-256 when available. It does not create directories,
+write `.hydrate.json` placeholders, replace files or delete local files. An empty
+plan prints `No changes.` Omit `--dry-run` for the usual JSON plan, or omit both
+the manifest and the flag to print the local manifest.
+
 ## MVP features
 
 - Scans repo-shaped folders into a deterministic manifest of directories, file sizes, and SHA-256 hashes.
